@@ -16,11 +16,13 @@ create table if not exists public.orders (
     check (celebrant_relation in ('me', 'my_child', 'another_parent', 'someone_else')),
   birthday_day smallint not null check (birthday_day between 1 and 31),
   birthday_month smallint not null check (birthday_month between 1 and 12),
-  message_note text check (char_length(message_note) <= 500),
+  message_note text check (char_length(message_note) <= 500), -- older orders only
+  compliment text check (char_length(compliment) <= 300),     -- latte and behind the scenes
+  quiet_help text check (char_length(quiet_help) <= 500),     -- behind the scenes
 
   tier text not null check (tier in ('chai', 'latte', 'behind_the_scenes')),
   amount_pkr integer not null check (amount_pkr > 0),
-  payment_method text not null check (payment_method in ('easypaisa', 'jazzcash')),
+  payment_method text not null check (payment_method in ('easypaisa', 'jazzcash', 'nayapay')),
   transaction_id text check (char_length(transaction_id) <= 40),
   screenshot_path text not null,
 
@@ -28,6 +30,13 @@ create table if not exists public.orders (
     check (status in ('pending', 'verified', 'announced', 'rejected')),
   admin_note text
 );
+
+-- If you created the table before these two questions existed, this adds them.
+alter table public.orders add column if not exists compliment text check (char_length(compliment) <= 300);
+alter table public.orders add column if not exists quiet_help text check (char_length(quiet_help) <= 500);
+alter table public.orders drop constraint if exists orders_payment_method_check;
+alter table public.orders add constraint orders_payment_method_check
+  check (payment_method in ('easypaisa', 'jazzcash', 'nayapay'));
 
 alter table public.orders enable row level security;
 

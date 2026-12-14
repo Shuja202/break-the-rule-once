@@ -16,133 +16,129 @@
     <header class="hero">
       <p class="hero-lead"><span data-group>Parents for STEM</span> has one rule:</p>
       <h1 class="rule">
-        <span class="rule-text">Only educational posts. No forwards.</span>
+        <span class="rule-text">Only educational posts.</span>
       </h1>
       <p class="pen hero-note">…except on your birthday, for one coffee.</p>
       <p class="hero-sub">
         Buy me a coffee, and I'll wish you (or your child) a happy birthday in the group, on the day.
-        It's the only post that gets to break the rule.
       </p>
-      <a class="button" href="#order">Pick your coffee</a>
     </header>
-
-    <section class="story" aria-labelledby="story-title">
-      <h2 id="story-title">How this started</h2>
-      <p>
-        On her birthday I broke our group rule once, to thank Mariyam Mubasher. She keeps
-        everything running behind the scenes, so the rest of us look organised.
-        She wrote back:
-      </p>
-      <blockquote class="reply">
-        <p>Thank you so much for the wish and for the compliment. Coffee's on me next time.</p>
-        <footer>Mariyam Mubasher</footer>
-      </blockquote>
-      <p>
-        One kind message, and someone offered to pay for it. That is the smallest version of a business.
-        So here it is, as a page.
-      </p>
-    </section>
-
-    <section class="menu" aria-labelledby="menu-title">
-      <h2 id="menu-title">The menu</h2>
-      <ul class="menu-list" id="menu-list"></ul>
-      <p class="small">
-        Your coffee money comes to me. If I can't post your wish for any reason, I'll send the money back.
-      </p>
-    </section>
-
-    <section class="steps" aria-labelledby="steps-title">
-      <h2 id="steps-title">How it works</h2>
-      <ol>
-        <li>Choose a coffee and tell me whose birthday it is.</li>
-        <li>Send the amount with EasyPaisa or JazzCash using the QR code below.</li>
-        <li>Upload a screenshot of the payment.</li>
-        <li>I check the payment and post the wish in the group on the birthday.</li>
-      </ol>
-    </section>
 
     <section class="order" id="order" aria-labelledby="order-title">
       <h2 id="order-title">Place your order</h2>
 
       <form id="order-form" novalidate>
+
         <fieldset>
-          <legend>Your coffee</legend>
+          <legend class="visually-hidden">Choose your coffee</legend>
           <div class="tier-options" id="tier-options"></div>
         </fieldset>
 
         <fieldset>
           <legend>Whose birthday?</legend>
-          <label class="field">
-            <span>Their name, as it should appear in the wish</span>
-            <input name="celebrant_name" maxlength="80" required autocomplete="off">
+
+          <label class="field" for="celebrant-name">
+            <span>Their name</span>
           </label>
-          <label class="field">
-            <span>Who are they?</span>
-            <select name="celebrant_relation" required>
-              <option value="">Choose one</option>
-              <option value="me">Me</option>
-              <option value="my_child">My child</option>
-              <option value="another_parent">Another parent in the group</option>
-              <option value="someone_else">Someone else</option>
-            </select>
-          </label>
-          <div class="field-row">
-            <label class="field">
-              <span>Birthday: day</span>
-              <select name="birthday_day" id="birthday-day" required></select>
+          <input id="celebrant-name" name="celebrant_name" maxlength="80" required autocomplete="off" enterkeyhint="next" class="field-input">
+
+          <fieldset class="sub" id="relation-group">
+            <legend>Who are they?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="celebrant_relation" value="me" required><span>Me</span></label>
+              <label class="chip"><input type="radio" name="celebrant_relation" value="my_child"><span>My child</span></label>
+              <label class="chip"><input type="radio" name="celebrant_relation" value="another_parent"><span>Another parent</span></label>
+              <label class="chip"><input type="radio" name="celebrant_relation" value="someone_else"><span>Someone else</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="sub" id="birthday-group">
+            <legend>Birthday <span class="picked" id="birthday-picked" aria-live="polite"></span></legend>
+            <div class="months" id="months"></div>
+            <div class="days" id="days"></div>
+          </fieldset>
+
+          <div class="extra" id="ask-compliment" hidden>
+            <label class="field" for="compliment">
+              <span>What's one thing you honestly admire about <span data-who="them">them</span>?</span>
             </label>
-            <label class="field">
-              <span>Month</span>
-              <select name="birthday_month" id="birthday-month" required></select>
-            </label>
+            <div class="starters" data-for="compliment">
+              <button type="button">They always…</button>
+              <button type="button">They're the one who…</button>
+              <button type="button">This year they…</button>
+            </div>
+            <textarea id="compliment" name="compliment" maxlength="300" rows="3" disabled
+              placeholder="e.g. She always makes new parents feel welcome."></textarea>
           </div>
-          <label class="field">
-            <span>Anything I should mention about them? <em>(optional)</em></span>
-            <textarea name="message_note" maxlength="500" rows="3" placeholder="What they love, what they've achieved this year, what they do for others"></textarea>
-          </label>
+
+          <div class="extra" id="ask-quiet_help" hidden>
+            <label class="field" for="quiet_help">
+              <span>What does <span data-who="this person">this person</span> quietly do for others?</span>
+            </label>
+            <div class="starters" data-for="quiet_help">
+              <button type="button">Without being asked, they…</button>
+              <button type="button">Most people don't know they…</button>
+            </div>
+            <textarea id="quiet_help" name="quiet_help" maxlength="500" rows="3" disabled
+              placeholder="e.g. Sorts out the school carpool every term, and nobody ever thanks him for it."></textarea>
+          </div>
         </fieldset>
 
         <fieldset>
-          <legend>Pay for the coffee</legend>
-          <div class="pay-methods" role="radiogroup" aria-label="Payment method">
-            <label><input type="radio" name="payment_method" value="easypaisa" checked> EasyPaisa</label>
-            <label><input type="radio" name="payment_method" value="jazzcash"> JazzCash</label>
-          </div>
+          <legend>Payment</legend>
+          <div class="pay-methods" id="pay-methods"></div>
+
           <div class="pay-box">
-            <img id="qr-image" src="" alt="" width="200" height="200">
-            <div>
+            <figure class="qr">
+              <img id="qr-image" src="" alt="" width="200" height="200">
+              <a class="mini-button" id="qr-save" download="coffee-payment-qr.png" href="#">Save QR</a>
+            </figure>
+            <div class="pay-details">
               <p class="pay-amount">Send <strong id="pay-amount">Rs 300</strong></p>
-              <p id="pay-account"></p>
-              <p class="small">Scan the QR code in your app, or send to the number above.</p>
+              <dl class="pay-account">
+                <div><dt>Account title</dt><dd id="pay-title"></dd></div>
+                <div id="pay-number-row"><dt id="pay-number-label">Number</dt><dd><span id="pay-number"></span> <button type="button" class="mini-button" data-copy="pay-number">Copy</button></dd></div>
+                <div id="pay-iban-row"><dt>IBAN</dt><dd><span id="pay-iban" class="iban"></span> <button type="button" class="mini-button" data-copy="pay-iban">Copy</button></dd></div>
+              </dl>
             </div>
           </div>
-          <label class="field">
-            <span>Screenshot of your payment</span>
-            <input type="file" name="screenshot" id="screenshot" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" required>
-          </label>
-          <img id="screenshot-preview" class="preview" alt="Preview of your payment screenshot" hidden>
-          <label class="field">
-            <span>Transaction ID <em>(optional, helps me match it)</em></span>
-            <input name="transaction_id" maxlength="40" autocomplete="off">
-          </label>
+
+          <div class="upload" id="upload">
+            <input type="file" name="screenshot" id="screenshot" class="visually-hidden"
+              accept="image/png,image/jpeg,image/webp,image/heic,image/heif" required>
+            <label for="screenshot" class="upload-drop" id="upload-drop">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0-5 5m5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              <strong>Upload payment screenshot</strong>
+            </label>
+            <div class="upload-done" id="upload-done" hidden>
+              <button type="button" class="thumb" id="thumb" aria-label="View your screenshot full size">
+                <img id="screenshot-preview" alt="">
+              </button>
+              <div class="upload-info">
+                <strong>Screenshot added ✓</strong>
+                <span id="upload-name"></span>
+                <span class="upload-actions">
+                  <button type="button" class="mini-button" id="view-shot">View</button>
+                  <label for="screenshot" class="mini-button">Change</label>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <label class="field" for="transaction-id"><span>Transaction ID <em>(optional)</em></span></label>
+          <input id="transaction-id" name="transaction_id" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" class="field-input">
         </fieldset>
 
-        <fieldset>
-          <legend>Your details</legend>
-          <label class="field">
-            <span>Your name</span>
-            <input name="payer_name" maxlength="80" required autocomplete="name">
-          </label>
-          <label class="field">
-            <span>Your WhatsApp number, in case I need to check something</span>
-            <input name="payer_whatsapp" type="tel" maxlength="20" required autocomplete="tel" placeholder="03XX XXXXXXX">
-          </label>
-          <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
-          <p class="small">Only I can see your number and your screenshot. The group only sees the birthday wish.</p>
-        </fieldset>
+        <label class="field" for="payer-name"><span>Your name</span></label>
+        <input id="payer-name" name="payer_name" maxlength="80" required autocomplete="name" enterkeyhint="next" class="field-input">
+
+        <label class="field" for="payer-whatsapp"><span>Your WhatsApp number <em>(only I see it)</em></span></label>
+        <input id="payer-whatsapp" name="payer_whatsapp" type="tel" maxlength="20" required autocomplete="tel" placeholder="03XX XXXXXXX" enterkeyhint="send" class="field-input">
+
+        <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
 
         <p class="form-error" id="form-error" role="alert" hidden></p>
-        <button type="submit" class="button" id="submit-button">Send my order</button>
+        <button type="submit" class="button button-wide" id="submit-button">Send my order</button>
       </form>
 
       <div class="done" id="done" hidden tabindex="-1">
@@ -151,17 +147,12 @@
         <button type="button" class="link-button" id="another">Order another coffee</button>
       </div>
     </section>
-
-    <footer class="why">
-      <h2>Why this page exists</h2>
-      <p>
-        I built it with an AI model in one sitting, to test a small idea: if something you do adds value to people,
-        some of them will want to pay you for it. That's a lesson I'd like our kids to see happen for real,
-        not just hear about.
-      </p>
-      <p class="small">Made by Shuja for the Parents for STEM community.</p>
-    </footer>
   </main>
+
+  <dialog id="shot-dialog" closedby="any" aria-label="Your payment screenshot">
+    <img id="shot-full" alt="Your payment screenshot">
+    <form method="dialog"><button class="button">Close</button></form>
+  </dialog>
 
   <script src="assets/config.js"></script>
   <script type="module" src="assets/app.js"></script>

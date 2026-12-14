@@ -125,7 +125,10 @@ function announcement(o) {
   } else {
     lines.push(`Happy birthday, ${name}!`);
   }
-  if (o.tier !== "chai" && o.message_note) lines.push("", o.message_note);
+  // These are the buyer's notes, so edit them into your own words before posting.
+  if (o.compliment) lines.push("", o.compliment);
+  if (o.quiet_help) lines.push("", o.quiet_help);
+  if (!o.compliment && !o.quiet_help && o.tier !== "chai" && o.message_note) lines.push("", o.message_note);
   return lines.join("\n");
 }
 
@@ -162,11 +165,13 @@ function render() {
         <span class="status status-${esc(o.status)}">${esc(STATUS_LABEL[o.status] || o.status)}</span>
         <h3>${esc(o.celebrant_name)}</h3>
         <p class="when">${esc(whenText(o))}</p>
-        <p>${esc(tier ? tier.name : o.tier)}, ${rupees(o.amount_pkr)} by ${esc(o.payment_method === "jazzcash" ? "JazzCash" : "EasyPaisa")}
+        <p>${esc(tier ? tier.name : o.tier)}, ${rupees(o.amount_pkr)} by ${esc(cfg.payment[o.payment_method]?.label || o.payment_method)}
           ${o.transaction_id ? `(transaction ${esc(o.transaction_id)})` : ""}</p>
         <p class="order-meta">${esc(RELATION[o.celebrant_relation] || "")}. Ordered by ${esc(o.payer_name)},
           <a href="https://wa.me/${esc(wa)}" target="_blank" rel="noopener">${esc(o.payer_whatsapp)}</a>,
           on ${esc(new Date(o.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }))}</p>
+        ${o.compliment ? `<p class="order-note"><strong>Admire:</strong> ${esc(o.compliment)}</p>` : ""}
+        ${o.quiet_help ? `<p class="order-note"><strong>Quietly does:</strong> ${esc(o.quiet_help)}</p>` : ""}
         ${o.message_note ? `<p class="order-note">${esc(o.message_note)}</p>` : ""}
         <div class="order-actions">
           ${o.status === "pending" ? `<button class="primary" data-act="verified">Mark as paid</button><button data-act="rejected">Reject</button>` : ""}

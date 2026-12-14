@@ -27,11 +27,10 @@ No build step: it's plain HTML, CSS and JavaScript, so GitHub Pages can serve it
 In `assets/config.js`:
 
 - paste the Project URL and anon key
-- fill in your EasyPaisa and JazzCash account titles and numbers
+- fill in your account title, NayaPay number and IBAN (the page makes the payment QR from the IBAN)
 - change prices or tier names if you like (if you change a tier `id`, change it in `schema.sql` too)
 
-Replace `assets/qr-easypaisa.svg` and `assets/qr-jazzcash.svg` with your real QR codes.
-If yours are PNGs, name them `qr-easypaisa.png` and `qr-jazzcash.png` and update the two `qr:` paths in `config.js`.
+The QR is drawn in the browser with [sendkardo-qr](https://sendkardo.com/), with the amount of the chosen coffee filled in, so there is no QR image to make.
 
 ### 3. GitHub Pages
 
@@ -47,7 +46,7 @@ The site will be at `https://YOUR-USERNAME.github.io/break-the-rule-once/` and t
 
 ## Using the admin page
 
-- **To check**: new orders. Open the screenshot, compare it with your EasyPaisa or JazzCash history, then press **Mark as paid** or **Reject**.
+- **To check**: new orders. Open the screenshot, compare it with your NayaPay history, then press **Mark as paid** or **Reject**.
 - **To announce**: paid orders, sorted by the next birthday. **Copy birthday wish** gives you a draft to paste into the group, then press **Mark as announced**.
 - Each order has the payer's WhatsApp number as a link, in case you need to ask something.
 
