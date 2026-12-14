@@ -2,8 +2,8 @@
 // The anon key is meant to be public: the database rules in supabase/schema.sql
 // only let visitors add an order, never read one.
 window.APP_CONFIG = {
-  supabaseUrl: "https://YOUR-PROJECT-ID.supabase.co",
-  supabaseAnonKey: "YOUR-ANON-PUBLIC-KEY",
+  supabaseUrl: "https://udbvbmpttvbardfddzwi.supabase.co",
+  supabaseAnonKey: "sb_publishable_mq7JZrhVaZupRgxehkGEbA_bXQKUI1g",
   screenshotBucket: "payment-screenshots",
 
   groupName: "Parents for STEM",
