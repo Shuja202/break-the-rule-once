@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Break the rule once: a birthday wish for a coffee</title>
+  <meta name="description" content="Buy Shuja a coffee and he'll wish your birthday in the Parents for STEM group, the one time the rules allow it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <p class="hero-lead"><span data-group>Parents for STEM</span> has one rule:</p>
+      <h1 class="rule">
+        <span class="rule-text">Only educational posts. No forwards.</span>
+      </h1>
+      <p class="pen hero-note">…except on your birthday, for one coffee.</p>
+      <p class="hero-sub">
+        Buy me a coffee, and I'll wish you (or your child) a happy birthday in the group, on the day.
+        It's the only post that gets to break the rule.
+      </p>
+      <a class="button" href="#order">Pick your coffee</a>
+    </header>
+
+    <section class="story" aria-labelledby="story-title">
+      <h2 id="story-title">How this started</h2>
+      <p>
+        On her birthday I broke our group rule once, to thank Mariyam Mubasher. She keeps
+        everything running behind the scenes, so the rest of us look organised.
+        She wrote back:
+      </p>
+      <blockquote class="reply">
+        <p>Thank you so much for the wish and for the compliment. Coffee's on me next time.</p>
+        <footer>Mariyam Mubasher</footer>
+      </blockquote>
+      <p>
+        One kind message, and someone offered to pay for it. That is the smallest version of a business.
+        So here it is, as a page.
+      </p>
+    </section>
+
+    <section class="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">The menu</h2>
+      <ul class="menu-list" id="menu-list"></ul>
+      <p class="small">
+        Your coffee money comes to me. If I can't post your wish for any reason, I'll send the money back.
+      </p>
+    </section>
+
+    <section class="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">How it works</h2>
+      <ol>
+        <li>Choose a coffee and tell me whose birthday it is.</li>
+        <li>Send the amount with EasyPaisa or JazzCash using the QR code below.</li>
+        <li>Upload a screenshot of the payment.</li>
+        <li>I check the payment and post the wish in the group on the birthday.</li>
+      </ol>
+    </section>
+
+    <section class="order" id="order" aria-labelledby="order-title">
+      <h2 id="order-title">Place your order</h2>
+
+      <form id="order-form" novalidate>
+        <fieldset>
+          <legend>Your coffee</legend>
+          <div class="tier-options" id="tier-options"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Whose birthday?</legend>
+          <label class="field">
+            <span>Their name, as it should appear in the wish</span>
+            <input name="celebrant_name" maxlength="80" required autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Who are they?</span>
+            <select name="celebrant_relation" required>
+              <option value="">Choose one</option>
+              <option value="me">Me</option>
+              <option value="my_child">My child</option>
+              <option value="another_parent">Another parent in the group</option>
+              <option value="someone_else">Someone else</option>
+            </select>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Birthday: day</span>
+              <select name="birthday_day" id="birthday-day" required></select>
+            </label>
+            <label class="field">
+              <span>Month</span>
+              <select name="birthday_month" id="birthday-month" required></select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Anything I should mention about them? <em>(optional)</em></span>
+            <textarea name="message_note" maxlength="500" rows="3" placeholder="What they love, what they've achieved this year, what they do for others"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Pay for the coffee</legend>
+          <div class="pay-methods" role="radiogroup" aria-label="Payment method">
+            <label><input type="radio" name="payment_method" value="easypaisa" checked> EasyPaisa</label>
+            <label><input type="radio" name="payment_method" value="jazzcash"> JazzCash</label>
+          </div>
+          <div class="pay-box">
+            <img id="qr-image" src="" alt="" width="200" height="200">
+            <div>
+              <p class="pay-amount">Send <strong id="pay-amount">Rs 300</strong></p>
+              <p id="pay-account"></p>
+              <p class="small">Scan the QR code in your app, or send to the number above.</p>
+            </div>
+          </div>
+          <label class="field">
+            <span>Screenshot of your payment</span>
+            <input type="file" name="screenshot" id="screenshot" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" required>
+          </label>
+          <img id="screenshot-preview" class="preview" alt="Preview of your payment screenshot" hidden>
+          <label class="field">
+            <span>Transaction ID <em>(optional, helps me match it)</em></span>
+            <input name="transaction_id" maxlength="40" autocomplete="off">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your details</legend>
+          <label class="field">
+            <span>Your name</span>
+            <input name="payer_name" maxlength="80" required autocomplete="name">
+          </label>
+          <label class="field">
+            <span>Your WhatsApp number, in case I need to check something</span>
+            <input name="payer_whatsapp" type="tel" maxlength="20" required autocomplete="tel" placeholder="03XX XXXXXXX">
+          </label>
+          <label class="hp" aria-hidden="true">Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label>
+          <p class="small">Only I can see your number and your screenshot. The group only sees the birthday wish.</p>
+        </fieldset>
+
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <button type="submit" class="button" id="submit-button">Send my order</button>
+      </form>
+
+      <div class="done" id="done" hidden tabindex="-1">
+        <p class="pen done-title">Order received.</p>
+        <p id="done-text"></p>
+        <button type="button" class="link-button" id="another">Order another coffee</button>
+      </div>
+    </section>
+
+    <footer class="why">
+      <h2>Why this page exists</h2>
+      <p>
+        I built it with an AI model in one sitting, to test a small idea: if something you do adds value to people,
+        some of them will want to pay you for it. That's a lesson I'd like our kids to see happen for real,
+        not just hear about.
+      </p>
+      <p class="small">Made by Shuja for the Parents for STEM community.</p>
+    </footer>
+  </main>
+
+  <script src="assets/config.js"></script>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

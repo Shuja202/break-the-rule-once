@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Coffee orders: admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/admin.css">
+</head>
+<body>
+  <main class="page admin">
+
+    <section id="login-view" hidden>
+      <h1 class="admin-title">Coffee orders</h1>
+      <form id="login-form" class="login">
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <p class="form-error" id="login-error" role="alert" hidden></p>
+        <button class="button" type="submit" id="login-button">Log in</button>
+      </form>
+    </section>
+
+    <section id="orders-view" hidden>
+      <div class="admin-bar">
+        <h1 class="admin-title">Coffee orders</h1>
+        <button class="link-button" id="logout">Log out</button>
+      </div>
+
+      <dl class="totals" id="totals"></dl>
+
+      <div class="controls">
+        <div class="filters" role="group" aria-label="Show orders">
+          <button type="button" data-filter="pending" aria-pressed="true">To check</button>
+          <button type="button" data-filter="verified" aria-pressed="false">To announce</button>
+          <button type="button" data-filter="announced" aria-pressed="false">Announced</button>
+          <button type="button" data-filter="rejected" aria-pressed="false">Rejected</button>
+          <button type="button" data-filter="all" aria-pressed="false">All</button>
+        </div>
+        <label class="sort">
+          Sort by
+          <select id="sort">
+            <option value="birthday">Next birthday first</option>
+            <option value="newest">Newest order first</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="form-error" id="orders-error" role="alert" hidden></p>
+      <div id="orders"></div>
+    </section>
+
+    <p id="not-configured" class="form-error" hidden>
+      Add your Supabase URL and anon key to assets/config.js first.
+    </p>
+  </main>
+
+  <script src="../assets/config.js"></script>
+  <script type="module" src="../assets/admin.js"></script>
+</body>
+</html>

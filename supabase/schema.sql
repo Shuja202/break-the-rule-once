@@ -1,0 +1,107 @@
+-- Break the rule once: database setup
+-- Run this whole file once in Supabase: SQL Editor > New query > paste > Run.
+-- Before running, change the admin email at the bottom to the email you log in with.
+
+-- 1. Orders --------------------------------------------------------------
+
+create table if not exists public.orders (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+
+  payer_name text not null check (char_length(payer_name) between 1 and 80),
+  payer_whatsapp text not null check (char_length(payer_whatsapp) between 7 and 20),
+
+  celebrant_name text not null check (char_length(celebrant_name) between 1 and 80),
+  celebrant_relation text not null
+    check (celebrant_relation in ('me', 'my_child', 'another_parent', 'someone_else')),
+  birthday_day smallint not null check (birthday_day between 1 and 31),
+  birthday_month smallint not null check (birthday_month between 1 and 12),
+  message_note text check (char_length(message_note) <= 500),
+
+  tier text not null check (tier in ('chai', 'latte', 'behind_the_scenes')),
+  amount_pkr integer not null check (amount_pkr > 0),
+  payment_method text not null check (payment_method in ('easypaisa', 'jazzcash')),
+  transaction_id text check (char_length(transaction_id) <= 40),
+  screenshot_path text not null,
+
+  status text not null default 'pending'
+    check (status in ('pending', 'verified', 'announced', 'rejected')),
+  admin_note text
+);
+
+alter table public.orders enable row level security;
+
+-- 2. Who counts as an admin ---------------------------------------------
+
+create table if not exists public.admins (
+  email text primary key
+);
+
+-- No policies on this table, so nobody can read it from the website.
+alter table public.admins enable row level security;
+
+create or replace function public.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1 from public.admins
+    where lower(email) = lower(auth.jwt() ->> 'email')
+  );
+$$;
+
+-- 3. Rules for the orders table -----------------------------------------
+
+drop policy if exists "Visitors can place an order" on public.orders;
+create policy "Visitors can place an order"
+  on public.orders for insert
+  to anon, authenticated
+  with check (status = 'pending' and admin_note is null);
+
+drop policy if exists "Admins can read orders" on public.orders;
+create policy "Admins can read orders"
+  on public.orders for select
+  to authenticated
+  using (public.is_admin());
+
+drop policy if exists "Admins can update orders" on public.orders;
+create policy "Admins can update orders"
+  on public.orders for update
+  to authenticated
+  using (public.is_admin())
+  with check (public.is_admin());
+
+-- 4. Private bucket for payment screenshots ------------------------------
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values (
+  'payment-screenshots',
+  'payment-screenshots',
+  false,
+  5242880,
+  array['image/png', 'image/jpeg', 'image/webp', 'image/heic', 'image/heif']
+)
+on conflict (id) do nothing;
+
+drop policy if exists "Visitors can upload a payment screenshot" on storage.objects;
+create policy "Visitors can upload a payment screenshot"
+  on storage.objects for insert
+  to anon, authenticated
+  with check (bucket_id = 'payment-screenshots');
+
+drop policy if exists "Admins can view payment screenshots" on storage.objects;
+create policy "Admins can view payment screenshots"
+  on storage.objects for select
+  to authenticated
+  using (bucket_id = 'payment-screenshots' and public.is_admin());
+
+-- 5. Your admin email ----------------------------------------------------
+-- Replace the address below with the one you will log in with, then run.
+-- (Keep your real email out of the GitHub copy of this file.)
+
+insert into public.admins (email)
+values ('you@example.com')
+on conflict (email) do nothing;
