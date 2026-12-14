@@ -83,6 +83,12 @@ create policy "Admins can update orders"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- Newer Supabase projects don't let the website use tables made in SQL until
+-- access is granted. The policies above still decide which rows anyone can touch:
+-- visitors can only add an order, and only admins can read or update them.
+grant insert on public.orders to anon, authenticated;
+grant select, update on public.orders to authenticated;
+
 -- 4. Private bucket for payment screenshots ------------------------------
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -112,5 +118,5 @@ create policy "Admins can view payment screenshots"
 -- (Keep your real email out of the GitHub copy of this file.)
 
 insert into public.admins (email)
-values ('you@example.com')
+values ('shuja@thestemeducators.com')
 on conflict (email) do nothing;
